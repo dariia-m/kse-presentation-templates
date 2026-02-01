@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KSE Presentation Template</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <style>
+        /* KSE Brand Colors */
+        :root {
+            --kse-primary: #003964;
+            --kse-blue: #00BBCE;
+            --kse-green: #A7C539;
+            --kse-red: #F15B43;
+            --kse-dark-red: #D33E2C;
+            --kse-yellow: #E4E541;
+        }
+
+        /* Base Styles */
+        .reveal {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        /* Slides - enable scrolling */
+        .reveal .slides section {
+            overflow-y: auto !important;
+            max-height: 100%;
+            padding: 20px 40px 60px 40px;
+            box-sizing: border-box;
+        }
+
+        /* Custom scrollbar */
+        .reveal .slides section::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .reveal .slides section::-webkit-scrollbar-track {
+            background: rgba(0, 57, 100, 0.1);
+            border-radius: 3px;
+        }
+
+        .reveal .slides section::-webkit-scrollbar-thumb {
+            background: var(--kse-blue);
+            border-radius: 3px;
+        }
+
+        /* Headings */
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            color: var(--kse-primary);
+            font-weight: 600;
+            text-transform: none;
+        }
+
+        .reveal h2 {
+            border-bottom: 3px solid var(--kse-blue);
+            padding-bottom: 0.3em;
+        }
+
+        /* Section headers */
+        .reveal section.section-header {
+            background-color: var(--kse-primary);
+        }
+
+        .reveal section.section-header h1,
+        .reveal section.section-header h2 {
+            color: white;
+            border-bottom-color: var(--kse-blue);
+        }
+
+        /* Title slide */
+        .reveal .title-slide {
+            text-align: center;
+        }
+
+        .reveal .title-slide h1 {
+            border-bottom: none;
+            font-size: 2em;
+        }
+
+        .reveal .title-slide .subtitle {
+            color: #4a7a9a;
+            font-size: 1.2em;
+            margin-top: 0.5em;
+        }
+
+        .reveal .title-slide .author {
+            color: var(--kse-primary);
+            font-size: 1em;
+            margin-top: 1.5em;
+        }
+
+        .reveal .title-slide .institute {
+            color: #6a8a9a;
+            font-size: 0.9em;
+        }
+
+        .reveal .title-slide .date {
+            color: #8a9aa9;
+            font-size: 0.8em;
+            margin-top: 1em;
+        }
+
+        .reveal .title-slide .logo {
+            max-height: 100px;
+            margin-bottom: 1em;
+        }
+
+        /* Links */
+        .reveal a {
+            color: var(--kse-blue);
+        }
+
+        .reveal a:hover {
+            color: #008a9a;
+        }
+
+        /* Lists */
+        .reveal ul, .reveal ol {
+            display: block;
+            text-align: left;
+        }
+
+        .reveal li {
+            margin-bottom: 0.5em;
+        }
+
+        .reveal ul li::marker {
+            color: var(--kse-primary);
+        }
+
+        .reveal ul ul li::marker {
+            color: var(--kse-blue);
+        }
+
+        /* Tables */
+        .reveal table {
+            font-size: 0.7em;
+            border-collapse: collapse;
+            margin: 1em auto;
+        }
+
+        .reveal table th {
+            background-color: var(--kse-primary);
+            color: white;
+            padding: 0.5em 1em;
+            font-weight: 600;
+        }
+
+        .reveal table td {
+            padding: 0.4em 1em;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .reveal table tbody tr:nth-child(odd) {
+            background-color: rgba(0, 57, 100, 0.05);
+        }
+
+        /* Callout boxes */
+        .callout {
+            border-radius: 4px;
+            padding: 1em;
+            margin: 1em 0;
+            text-align: left;
+        }
+
+        .callout-title {
+            font-weight: 600;
+            margin-bottom: 0.5em;
+        }
+
+        .callout-note {
+            border-left: 4px solid var(--kse-blue);
+            background-color: rgba(0, 187, 206, 0.1);
+        }
+
+        .callout-note .callout-title {
+            color: var(--kse-blue);
+        }
+
+        .callout-important {
+            border-left: 4px solid var(--kse-red);
+            background-color: rgba(241, 91, 67, 0.1);
+        }
+
+        .callout-important .callout-title {
+            color: var(--kse-red);
+        }
+
+        .callout-tip {
+            border-left: 4px solid var(--kse-green);
+            background-color: rgba(167, 197, 57, 0.1);
+        }
+
+        .callout-tip .callout-title {
+            color: #7a9a29;
+        }
+
+        /* Columns */
+        .columns {
+            display: flex;
+            gap: 2em;
+        }
+
+        .column {
+            flex: 1;
+            text-align: left;
+        }
+
+        /* Highlight classes */
+        .kse-highlight {
+            color: var(--kse-blue);
+            font-weight: 600;
+        }
+
+        .kse-alert {
+            color: var(--kse-red);
+            font-weight: 600;
+        }
+
+        .kse-success {
+            color: #7a9a29;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 1em;
+            left: 1em;
+            font-size: 0.5em;
+            color: #8a9aa9;
+        }
+
+        /* Progress bar */
+        .reveal .progress {
+            background: rgba(0, 57, 100, 0.2);
+            height: 4px;
+        }
+
+        .reveal .progress span {
+            background: var(--kse-blue);
+        }
+
+        /* Math */
+        .katex {
+            font-size: 1em;
+        }
+
+        /* Center text */
+        .center {
+            text-align: center;
+        }
+
+        /* Horizontal rule */
+        hr {
+            border: none;
+            border-top: 2px solid var(--kse-blue);
+            margin: 1em 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Title Slide -->
+            <section class="title-slide">
+                <img src="logo_primary_color.png" alt="KSE Logo" class="logo">
+                <h1>Presentation Title</h1>
+                <p class="subtitle">Subtitle or Conference Name</p>
+                <p class="author">Author Name</p>
+                <p class="institute">Kyiv School of Economics</p>
+                <p class="date">February 1, 2026</p>
+            </section>
+
+            <!-- Outline -->
+            <section>
+                <h2>Outline</h2>
+                <ol>
+                    <li>Introduction</li>
+                    <li>Data and Methods</li>
+                    <li>Results</li>
+                    <li>Conclusion</li>
+                </ol>
+            </section>
+
+            <!-- Section: Introduction -->
+            <section class="section-header" data-background-color="#003964">
+                <h1>Introduction</h1>
+            </section>
+
+            <!-- Motivation -->
+            <section>
+                <h2>Motivation</h2>
+                <ul>
+                    <li>First point about your research</li>
+                    <li>Second point with more details
+                        <ul>
+                            <li>Sub-point with additional context</li>
+                            <li>Another sub-point</li>
+                        </ul>
+                    </li>
+                    <li>Third main point</li>
+                </ul>
+            </section>
+
+            <!-- Research Question -->
+            <section>
+                <h2>Research Question</h2>
+                <div class="callout callout-note">
+                    <div class="callout-title">Main Question</div>
+                    <div>What is the causal effect of X on Y?</div>
+                </div>
+                <br>
+                <p><strong>Contribution:</strong></p>
+                <ol>
+                    <li>First contribution</li>
+                    <li>Second contribution</li>
+                    <li>Third contribution</li>
+                </ol>
+            </section>
+
+            <!-- Section: Data and Methods -->
+            <section class="section-header" data-background-color="#003964">
+                <h1>Data and Methods</h1>
+            </section>
+
+            <!-- Data -->
+            <section>
+                <h2>Data</h2>
+                <div class="columns">
+                    <div class="column">
+                        <strong>Data Sources</strong>
+                        <ul>
+                            <li>Source 1 (years)</li>
+                            <li>Source 2 (years)</li>
+                            <li>Source 3 (years)</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <strong>Sample</strong>
+                        <ul>
+                            <li>N = 10,000 observations</li>
+                            <li>Panel: 2010-2023</li>
+                            <li>Geographic coverage</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Empirical Strategy -->
+            <section>
+                <h2>Empirical Strategy</h2>
+                <p>The baseline specification is:</p>
+                <p class="center" id="equation"></p>
+                <p>where:</p>
+                <ul>
+                    <li><span class="katex">Y_{it}</span>: Outcome variable</li>
+                    <li><span class="katex">\text{Treatment}_{it}</span>: Treatment indicator</li>
+                    <li><span class="katex">X_{it}</span>: Control variables</li>
+                    <li><span class="katex">\delta_i, \theta_t</span>: Fixed effects</li>
+                </ul>
+            </section>
+
+            <!-- Section: Results -->
+            <section class="section-header" data-background-color="#003964">
+                <h1>Results</h1>
+            </section>
+
+            <!-- Main Results -->
+            <section>
+                <h2>Main Results</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>(1)</th>
+                            <th>(2)</th>
+                            <th>(3)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Treatment</td>
+                            <td>0.123***</td>
+                            <td>0.098**</td>
+                            <td>0.105**</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>(0.034)</td>
+                            <td>(0.041)</td>
+                            <td>(0.039)</td>
+                        </tr>
+                        <tr>
+                            <td>Controls</td>
+                            <td>No</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Fixed Effects</td>
+                            <td>No</td>
+                            <td>No</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>N</td>
+                            <td>1,000</td>
+                            <td>1,000</td>
+                            <td>1,000</td>
+                        </tr>
+                        <tr>
+                            <td>R²</td>
+                            <td>0.15</td>
+                            <td>0.23</td>
+                            <td>0.31</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="center" style="font-size: 0.6em; color: #666;">Main regression results</p>
+            </section>
+
+            <!-- Key Findings -->
+            <section>
+                <h2>Key Findings</h2>
+                <div class="callout callout-important">
+                    <div class="callout-title">Main Result</div>
+                    <div>The treatment effect is <span class="kse-alert">statistically significant</span> at the 1% level.</div>
+                </div>
+                <br>
+                <div class="callout callout-tip">
+                    <div class="callout-title">Robustness</div>
+                    <div>Results are <span class="kse-success">robust</span> to alternative specifications and placebo tests.</div>
+                </div>
+            </section>
+
+            <!-- Section: Conclusion -->
+            <section class="section-header" data-background-color="#003964">
+                <h1>Conclusion</h1>
+            </section>
+
+            <!-- Summary -->
+            <section>
+                <h2>Summary</h2>
+                <ol>
+                    <li><strong>Main finding</strong>: Brief description of the key result</li>
+                    <li><strong>Policy implications</strong>: What this means for policy</li>
+                    <li><strong>Future research</strong>: Next steps and extensions</li>
+                </ol>
+                <hr>
+                <p class="center">
+                    <span class="kse-highlight">Thank you for your attention!</span>
+                    <br><br>
+                    <a href="mailto:email@kse.org.ua">email@kse.org.ua</a>
+                </p>
+            </section>
+
+            <!-- Appendix -->
+            <section class="section-header" data-background-color="#003964">
+                <h1>Appendix</h1>
+            </section>
+
+            <section>
+                <h2>Additional Results</h2>
+                <p>Additional tables, figures, or robustness checks go here.</p>
+                <p>These slides are available for the Q&A session.</p>
+            </section>
+        </div>
+
+        <div class="footer">Kyiv School of Economics</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script>
+        // Initialize Reveal.js
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            transition: 'fade',
+            backgroundTransition: 'fade',
+            progress: true,
+            center: true,
+            width: 1280,
+            height: 720
+        });
+
+        // Render the main equation with KaTeX
+        document.addEventListener('DOMContentLoaded', function() {
+            const equation = document.getElementById('equation');
+            if (equation) {
+                katex.render(
+                    'Y_{it} = \\alpha + \\beta \\cdot \\text{Treatment}_{it} + \\gamma X_{it} + \\delta_i + \\theta_t + \\varepsilon_{it}',
+                    equation,
+                    { displayMode: true, throwOnError: false }
+                );
+            }
+
+            // Render inline KaTeX
+            document.querySelectorAll('.katex').forEach(function(el) {
+                if (!el.querySelector('.katex-html')) {
+                    katex.render(el.textContent, el, { throwOnError: false });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

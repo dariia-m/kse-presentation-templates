@@ -1,0 +1,175 @@
+---
+title: "Presentation Title"
+subtitle: "Subtitle or Conference Name"
+author: "Author Name"
+institute: "Kyiv School of Economics"
+date: today
+format:
+  revealjs:
+    theme: [default, kse-theme.scss]
+    logo: logo_primary_color.png
+    footer: "Kyiv School of Economics"
+    slide-number: true
+    transition: fade
+    background-transition: fade
+    highlight-style: github
+    code-line-numbers: false
+    fig-align: center
+    fig-width: 10
+    fig-height: 6
+---
+
+## Outline
+
+1. Introduction
+2. Data and Methods
+3. Results
+4. Conclusion
+
+# Introduction {background-color="#003964"}
+
+## Motivation
+
+- First point about your research
+- Second point with more details
+  - Sub-point with additional context
+  - Another sub-point
+- Third main point
+
+::: {.notes}
+Speaker notes go here. Press 's' to see them.
+:::
+
+## Research Question
+
+::: {.callout-note}
+## Main Question
+What is the causal effect of X on Y?
+:::
+
+<br>
+
+**Contribution:**
+
+1. First contribution
+2. Second contribution
+3. Third contribution
+
+# Data and Methods {background-color="#003964"}
+
+## Data
+
+::: {.columns}
+::: {.column width="50%"}
+**Data Sources**
+
+- Source 1 (years)
+- Source 2 (years)
+- Source 3 (years)
+:::
+
+::: {.column width="50%"}
+**Sample**
+
+- N = 10,000 observations
+- Panel: 2010-2023
+- Geographic coverage
+:::
+:::
+
+## Empirical Strategy
+
+The baseline specification is:
+
+$$
+Y_{it} = \alpha + \beta \cdot \text{Treatment}_{it} + \gamma X_{it} + \delta_i + \theta_t + \varepsilon_{it}
+$$
+
+where:
+
+- $Y_{it}$: Outcome variable
+- $\text{Treatment}_{it}$: Treatment indicator
+- $X_{it}$: Control variables
+- $\delta_i$, $\theta_t$: Fixed effects
+
+# Results {background-color="#003964"}
+
+## Main Results
+
+| | (1) | (2) | (3) |
+|:--|:--:|:--:|:--:|
+| Treatment | 0.123*** | 0.098** | 0.105** |
+| | (0.034) | (0.041) | (0.039) |
+| Controls | No | Yes | Yes |
+| Fixed Effects | No | No | Yes |
+| N | 1,000 | 1,000 | 1,000 |
+| R² | 0.15 | 0.23 | 0.31 |
+
+: Main regression results {.striped}
+
+## Key Findings
+
+::: {.callout-important}
+## Main Result
+The treatment effect is **statistically significant** at the 1% level.
+:::
+
+<br>
+
+::: {.callout-tip}
+## Robustness
+Results are robust to alternative specifications and placebo tests.
+:::
+
+## Visualization Example
+
+```{r}
+#| echo: false
+#| eval: false
+#| fig-width: 10
+#| fig-height: 5
+
+# Example R code for figures
+library(ggplot2)
+
+# KSE colors
+kse_colors <- c(
+  primary = "#003964",
+  blue = "#00BBCE",
+  green = "#A7C539",
+  red = "#F15B43"
+)
+
+# Your visualization code here
+```
+
+# Conclusion {background-color="#003964"}
+
+## Summary
+
+1. **Main finding**: Brief description
+2. **Policy implications**: What this means for policy
+3. **Future research**: Next steps
+
+<br>
+
+---
+
+::: {.center}
+**Thank you for your attention!**
+
+[email@kse.org.ua](mailto:email@kse.org.ua)
+:::
+
+## References
+
+::: {#refs}
+:::
+
+# Appendix {background-color="#003964" visibility="uncounted"}
+
+## Additional Results {visibility="uncounted"}
+
+Additional tables or figures go here.
+
+These slides won't be counted in the slide numbers.

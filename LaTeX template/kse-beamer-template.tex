@@ -1,0 +1,291 @@
+% KSE Beamer Presentation Template
+% Kyiv School of Economics
+% Based on official brand guidelines
+
+\documentclass[aspectratio=169]{beamer}
+
+%% ============================================================
+%% KSE BRAND COLORS
+%% ============================================================
+\usepackage{xcolor}
+
+% Primary color (Pantone 648C)
+\definecolor{kseprimary}{HTML}{003964}
+
+% Secondary colors
+\definecolor{kseblue}{HTML}{00BBCE}
+\definecolor{ksegreen}{HTML}{A7C539}
+\definecolor{ksered}{HTML}{F15B43}
+\definecolor{ksedarkred}{HTML}{D33E2C}
+\definecolor{kseyellow}{HTML}{E4E541}
+
+%% ============================================================
+%% THEME CONFIGURATION
+%% ============================================================
+\usetheme{default}
+\usecolortheme{default}
+
+% Set colors for beamer elements
+\setbeamercolor{structure}{fg=kseprimary}
+\setbeamercolor{title}{fg=kseprimary}
+\setbeamercolor{frametitle}{fg=kseprimary}
+\setbeamercolor{subtitle}{fg=kseprimary!80}
+\setbeamercolor{author}{fg=kseprimary!80}
+\setbeamercolor{date}{fg=kseprimary!60}
+\setbeamercolor{institute}{fg=kseprimary!80}
+
+% Item colors
+\setbeamercolor{item}{fg=kseprimary}
+\setbeamercolor{subitem}{fg=kseblue}
+\setbeamercolor{subsubitem}{fg=ksegreen}
+
+% Block colors
+\setbeamercolor{block title}{fg=white,bg=kseprimary}
+\setbeamercolor{block body}{fg=black,bg=kseprimary!10}
+
+\setbeamercolor{block title alerted}{fg=white,bg=ksered}
+\setbeamercolor{block body alerted}{fg=black,bg=ksered!10}
+
+\setbeamercolor{block title example}{fg=white,bg=ksegreen!80!black}
+\setbeamercolor{block body example}{fg=black,bg=ksegreen!10}
+
+% Footer/headline
+\setbeamercolor{footline}{fg=kseprimary!60}
+\setbeamercolor{headline}{fg=kseprimary}
+
+%% ============================================================
+%% FONTS
+%% ============================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% Use Helvetica (similar to Arial) as the main font
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Font settings for beamer
+\setbeamerfont{title}{size=\Large,series=\bfseries}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\normalsize}
+\setbeamerfont{author}{size=\normalsize}
+\setbeamerfont{institute}{size=\small}
+\setbeamerfont{date}{size=\small}
+\setbeamerfont{footnote}{size=\tiny}
+
+%% ============================================================
+%% LAYOUT
+%% ============================================================
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Itemize/enumerate settings
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+% Frame title template
+\setbeamertemplate{frametitle}{%
+    \vspace{0.5em}
+    \insertframetitle
+    \ifx\insertframesubtitle\empty\else
+        \\[0.2em]{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle}
+    \fi
+}
+
+% Footline with frame numbers
+\setbeamertemplate{footline}{%
+    \hfill%
+    \usebeamercolor[fg]{footline}%
+    \usebeamerfont{footnote}%
+    \insertframenumber/\inserttotalframenumber%
+    \hspace{1em}\vspace{0.5em}%
+}
+
+%% ============================================================
+%% TITLE PAGE TEMPLATE
+%% ============================================================
+\defbeamertemplate*{title page}{kse}[1][]{
+    \vbox{}
+    \vfill
+    \begingroup
+    \centering
+    % Logo
+    \includegraphics[height=1.5cm]{logo_primary_color.png}\\[1em]
+
+    % Title
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+
+    % Subtitle
+    \ifx\insertsubtitle\empty\else
+        \vskip0.5em
+        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+    \fi
+
+    \vskip1em
+
+    % Author
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+
+    % Institute
+    \ifx\insertinstitute\empty\else
+        \vskip0.5em
+        {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
+    \fi
+
+    % Date
+    \vskip0.5em
+    {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
+
+    \endgroup
+    \vfill
+}
+
+%% ============================================================
+%% USEFUL PACKAGES
+%% ============================================================
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=kseprimary,
+    urlcolor=kseblue,
+    citecolor=ksegreen!80!black
+}
+
+%% ============================================================
+%% CUSTOM COMMANDS
+%% ============================================================
+% Accent colors for highlighting
+\newcommand{\ksehighlight}[1]{\textcolor{kseblue}{\textbf{#1}}}
+\newcommand{\ksealert}[1]{\textcolor{ksered}{\textbf{#1}}}
+\newcommand{\ksesuccess}[1]{\textcolor{ksegreen!80!black}{\textbf{#1}}}
+
+% Decorative line in KSE blue
+\newcommand{\kseline}{\textcolor{kseblue}{\rule{\linewidth}{0.5pt}}}
+
+%% ============================================================
+%% DOCUMENT METADATA (EDIT THESE)
+%% ============================================================
+\title{Presentation Title}
+\subtitle{Subtitle or Conference Name}
+\author{Author Name}
+\institute{Kyiv School of Economics}
+\date{\today}
+
+%% ============================================================
+%% DOCUMENT
+%% ============================================================
+\begin{document}
+
+% Title slide
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+% Table of contents (optional)
+\begin{frame}{Outline}
+    \tableofcontents
+\end{frame}
+
+%% ============================================================
+%% SAMPLE SLIDES (DELETE OR MODIFY)
+%% ============================================================
+
+\section{Introduction}
+
+\begin{frame}{Introduction}
+    \begin{itemize}
+        \item First point about your research
+        \item Second point with more details
+        \begin{itemize}
+            \item Sub-point in KSE blue
+            \item Another sub-point
+        \end{itemize}
+        \item Third main point
+    \end{itemize}
+\end{frame}
+
+\section{Data and Methods}
+
+\begin{frame}{Data and Methods}
+    \begin{block}{Data Source}
+        Description of your data sources and sample.
+    \end{block}
+
+    \vspace{1em}
+
+    \begin{block}{Empirical Strategy}
+        Overview of your identification strategy and estimation methods.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Regression Specification}
+    The baseline specification is:
+    \begin{equation}
+        Y_{it} = \alpha + \beta \cdot \text{Treatment}_{it} + \gamma X_{it} + \delta_i + \theta_t + \varepsilon_{it}
+    \end{equation}
+
+    \begin{itemize}
+        \item $Y_{it}$: Outcome variable
+        \item $\text{Treatment}_{it}$: Treatment indicator
+        \item $X_{it}$: Control variables
+        \item $\delta_i$, $\theta_t$: Fixed effects
+    \end{itemize}
+\end{frame}
+
+\section{Results}
+
+\begin{frame}{Main Results}
+    \begin{table}
+        \centering
+        \begin{tabular}{lcc}
+            \toprule
+            & (1) & (2) \\
+            \midrule
+            Treatment & 0.123*** & 0.098** \\
+                      & (0.034)  & (0.041) \\
+            Controls  & No       & Yes \\
+            \midrule
+            N         & 1,000    & 1,000 \\
+            $R^2$     & 0.15     & 0.23 \\
+            \bottomrule
+        \end{tabular}
+        \caption{Main regression results}
+    \end{table}
+\end{frame}
+
+\begin{frame}{Key Findings}
+    \begin{alertblock}{Important Result}
+        The treatment effect is \ksealert{statistically significant} at the 1\% level.
+    \end{alertblock}
+
+    \vspace{1em}
+
+    \begin{exampleblock}{Robustness}
+        Results are \ksesuccess{robust} to alternative specifications.
+    \end{exampleblock}
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{Conclusion}
+    \begin{enumerate}
+        \item Main contribution of the paper
+        \item Policy implications
+        \item Directions for future research
+    \end{enumerate}
+
+    \vspace{1em}
+    \kseline
+    \vspace{0.5em}
+
+    \centering
+    \ksehighlight{Thank you for your attention!}
+
+    \vspace{0.5em}
+    Contact: \href{mailto:email@kse.org.ua}{email@kse.org.ua}
+\end{frame}
+
+\end{document}
